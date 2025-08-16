@@ -1,0 +1,96 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LocalStorage Quiz App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>LocalStorage Quiz App</h1>
+    <p class="subtitle">Sign Up → Login → 30 GK Questions (Pakistan) → 30 min Timer → Results</p>
+  </header>
+
+  <!-- SIGN UP -->
+  <section id="signup" class="card">
+    <h2>Create Account</h2>
+    <div class="form-row">
+      <label for="name">Name</label>
+      <input id="name" type="text" placeholder="Your full name" autocomplete="name" />
+    </div>
+    <div class="form-row">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+    <div class="form-row">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="••••••••" autocomplete="new-password" />
+    </div>
+    <div class="actions">
+      <button id="signupBtn" class="btn">Sign Up</button>
+    </div>
+    <p class="muted">
+      Already have an account?
+      <a href="#" id="showLoginLink">Login</a>
+    </p>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="card hidden">
+    <h2>Login</h2>
+    <div class="form-row">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+    </div>
+    <div class="form-row">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
+    </div>
+    <div class="actions">
+      <button id="loginBtn" class="btn">Login</button>
+    </div>
+    <p class="muted">
+      New here?
+      <a href="#" id="showSignupLink">Create an account</a>
+    </p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizSection" class="card hidden">
+    <div class="quiz-top">
+      <div id="progress">Question 1 / 30</div>
+      <div id="timer" class="timer">Time Left: 30:00</div>
+    </div>
+
+    <h2 id="question" class="question">Question text</h2>
+
+    <form id="options" class="options" aria-labelledby="question"></form>
+
+    <div class="actions">
+      <button id="nextBtn" class="btn" disabled>Next</button>
+      <button id="finishBtn" class="btn hidden">Finish</button>
+      <button id="quitBtn" class="btn-outline">Quit</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultSection" class="card hidden">
+    <h2>Your Result</h2>
+    <p id="score" class="result-line"></p>
+    <p id="percentage" class="result-line"></p>
+
+    <div class="actions">
+      <button id="viewPastResultsBtn" class="btn-outline">View Past Attempts</button>
+      <button id="retakeBtn" class="btn">Retake Quiz</button>
+      <button id="logoutBtn" class="btn-danger">Logout</button>
+    </div>
+
+    <div id="pastResults" class="past-results"></div>
+  </section>
+
+ 
+
+  <script src="app.js"></script>
+</body>
+</html>
